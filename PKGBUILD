@@ -1,9 +1,12 @@
 # Maintainer: reburn <au0228@outlook.com>
+# Local tweaks (all self-contained in this file): auto-detect the OpenCV
+# pkg-config name; ship a pacman hook that warns when a dependency update
+# breaks the build's linked libraries.
 
 pkgname=libfprint-cs9711-rebase-git
 _pkgname=libfprint-CS9711
 pkgver=1.94.10+1.r1866.20260216.02b285c
-pkgrel=1
+pkgrel=3
 pkgdesc="libfprint with CS9711 fingerprint driver support (archeYR fork, cs9711-rebase branch)"
 arch=(x86_64)
 url="https://github.com/archeYR/libfprint-CS9711"
@@ -53,6 +56,23 @@ pkgver() {
   printf '%s' "${_ver}.r${_rev}.${_date}.${_hash}"
 }
 
+prepare() {
+  cd "$_pkgname"
+
+  # Use the newest installed OpenCV pkg-config module (opencv4, opencv5, ...),
+  # so the next OpenCV major bump doesn't need another manual edit.
+  local _cv
+  _cv=$(pkg-config --list-all | awk '{print $1}' | grep -E '^opencv[0-9]+$' | sort -V | tail -n1)
+  if [ -z "$_cv" ]; then
+    echo "No OpenCV pkg-config module found" >&2
+    return 1
+  fi
+  echo "Using OpenCV module: $_cv"
+
+  sed -i -E "s/dependency\(['\"]opencv[0-9]*['\"]/dependency('${_cv}'/g" \
+    libfprint/sigfm/meson.build
+}
+
 build() {
   local meson_options=(
     -D installed-tests=false
@@ -63,4 +83,27 @@ build() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
+
+  # pacman hook: after dependency updates, warn if libfprint now links
+  # against libraries that no longer exist (e.g. an OpenCV soname bump).
+  install -d "$pkgdir/usr/share/libalpm/hooks"
+  cat > "$pkgdir/usr/share/libalpm/hooks/libfprint-cs9711-check.hook" <<'EOF'
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = opencv*
+Target = glib2
+Target = libgusb
+Target = libgudev
+Target = openssl
+Target = pixman
+Target = fprintd
+
+[Action]
+Description = Checking CS9711 libfprint for missing libraries...
+When = PostTransaction
+Exec = /bin/sh -c 'm=$(ldd /usr/lib/libfprint-2.so.2 2>/dev/null | grep "not found"); [ -z "$m" ] || { echo "==> WARNING: CS9711 libfprint is linked against missing libraries:"; echo "$m"; echo "==> Fingerprint login will fail until rebuilt: makepkg -sfi in your build dir, then sudo systemctl restart fprintd"; }; exit 0'
+EOF
+  chmod 644 "$pkgdir/usr/share/libalpm/hooks/libfprint-cs9711-check.hook"
 }
