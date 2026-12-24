@@ -1,0 +1,5 @@
+src/
+pkg/
+libfprint-CS9711/
+*.pkg.tar.*
+*.log
