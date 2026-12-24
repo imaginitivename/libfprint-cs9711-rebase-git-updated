@@ -5,14 +5,15 @@
 
 pkgname=libfprint-cs9711-rebase-git
 _pkgname=libfprint-CS9711
-pkgver=1.94.10+1.r1866.20260216.02b285c
-pkgrel=3
+pkgver=1.94.10+1.r2091.20260119.3c93fc2
+pkgrel=2
 pkgdesc="libfprint with CS9711 fingerprint driver support (archeYR fork, cs9711-rebase branch)"
 arch=(x86_64)
 url="https://github.com/archeYR/libfprint-CS9711"
 license=(LGPL-2.1-or-later)
 depends=(
-  gcc-libs
+  libgcc
+  libstdc++
   glib2
   glibc
   libgudev
@@ -69,8 +70,15 @@ prepare() {
   fi
   echo "Using OpenCV module: $_cv"
 
-  sed -i -E "s/dependency\(['\"]opencv[0-9]*['\"]/dependency('${_cv}'/g" \
-    libfprint/sigfm/meson.build
+  # Only patch if upstream doesn't already list this module. (Upstream now
+  # uses dependency('opencv4', 'opencv5'); rewriting the first name would
+  # duplicate 'opencv5', which meson rejects.)
+  local _mb=libfprint/sigfm/meson.build
+  if grep -qE "['\"]${_cv}['\"]" "$_mb"; then
+    echo "Upstream already supports $_cv; leaving $_mb unchanged"
+  else
+    sed -i -E "s/dependency\(['\"]opencv[0-9]*['\"]/dependency('${_cv}'/g" "$_mb"
+  fi
 }
 
 build() {
