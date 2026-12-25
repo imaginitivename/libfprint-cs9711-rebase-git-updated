@@ -1,7 +1,7 @@
 pkgbase = libfprint-cs9711-rebase-git
 	pkgdesc = libfprint with CS9711 fingerprint driver support (archeYR fork, cs9711-rebase branch)
-	pkgver = 1.94.10.r1866.20260216.02b285c
-	pkgrel = 1
+	pkgver = 1.94.10+1.r2091.20260119.3c93fc2
+	pkgrel = 2
 	url = https://github.com/archeYR/libfprint-CS9711
 	arch = x86_64
 	groups = fprint
@@ -19,7 +19,8 @@ pkgbase = libfprint-cs9711-rebase-git
 	makedepends = systemd
 	makedepends = cmake
 	makedepends = doctest
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glib2
 	depends = glibc
 	depends = libgudev
@@ -27,7 +28,7 @@ pkgbase = libfprint-cs9711-rebase-git
 	depends = opencv
 	depends = openssl
 	depends = pixman
-	provides = libfprint=1.94.10.r1866.20260216.02b285c
+	provides = libfprint=1.94.10+1.r2091.20260119.3c93fc2
 	provides = libfprint-2.so
 	provides = libfprint-cs9711
 	conflicts = libfprint
