@@ -1,6 +1,6 @@
 # libfprint-cs9711-rebase-git-updated
 
-Unfortunately the AUR is locked down otherwise I would have proposed these changes there instead.
+Unfortunately the AUR is currently locked down otherwise I would have proposed these changes there instead.
 
 *AI disclosure: solved by Claude.*
 
