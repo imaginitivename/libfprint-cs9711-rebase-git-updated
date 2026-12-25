@@ -1,4 +1,4 @@
-# libfprint-cs9711-rebase-pkgbuild
+# libfprint-cs9711-rebase-git-updated
 
 Unfortunately the AUR is locked down otherwise I would have proposed these changes there instead.
 
@@ -31,8 +31,8 @@ Read the PKGBUILD first, as you should with any package from outside the officia
 
 ```bash
 sudo pacman -S --needed base-devel git fprintd
-git clone https://github.com/imaginitivename/libfprint-cs9711-rebase-pkgbuild.git
-cd libfprint-cs9711-rebase-pkgbuild
+git clone https://github.com/imaginitivename/libfprint-cs9711-rebase-git-updated.git
+cd libfprint-cs9711-rebase-git-updated
 makepkg -si
 ```
 
