@@ -3,10 +3,10 @@
 # pkg-config name; ship a pacman hook that warns when a dependency update
 # breaks the build's linked libraries.
 
-pkgname=libfprint-cs9711-rebase-git
+pkgname=libfprint-cs9711-rebase-git-updated
 _pkgname=libfprint-CS9711
 pkgver=1.94.10+1.r2091.20260119.3c93fc2
-pkgrel=2
+pkgrel=1
 pkgdesc="libfprint with CS9711 fingerprint driver support (archeYR fork, cs9711-rebase branch)"
 arch=(x86_64)
 url="https://github.com/archeYR/libfprint-CS9711"

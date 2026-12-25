@@ -1,6 +1,10 @@
 # libfprint-cs9711-rebase-pkgbuild
 
-An Arch Linux PKGBUILD for [archeYR/libfprint-CS9711](https://github.com/archeYR/libfprint-CS9711), the libfprint fork that adds support for Chipsailing CS9711 USB fingerprint readers.
+Unfortunately the AUR is locked down otherwise I would have proposed these changes there instead.
+
+*AI disclosure: solved by Claude.*
+
+This is an Arch PKGBUILD for [archeYR/libfprint-CS9711](https://github.com/archeYR/libfprint-CS9711), the libfprint fork that adds support for Chipsailing CS9711 USB fingerprint readers.
 
 This is a modified copy of the AUR package [libfprint-cs9711-rebase-git](https://aur.archlinux.org/packages/libfprint-cs9711-rebase-git) by reburn. It contains packaging only: the driver is downloaded from archeYR's `cs9711-rebase` branch at build time.
 
@@ -44,13 +48,9 @@ fprintd-verify
 
 To use the reader for login or sudo, see [fprint on the Arch Wiki](https://wiki.archlinux.org/title/Fprint).
 
-### Stop AUR helpers replacing it
+### Switching from the AUR package
 
-This package has the same name as the AUR one, so yay or paru may replace it with the AUR version. To prevent that, add this under `[options]` in `/etc/pacman.conf`:
-
-```
-IgnorePkg = libfprint-cs9711-rebase-git
-```
+This package is called `libfprint-cs9711-rebase-git-updated`, so yay and paru won't replace it with the AUR version. If you have the AUR version installed, pacman will ask to remove it. Answer `y`, because the default is no.
 
 ## Rebuilding
 
@@ -82,7 +82,3 @@ Please report driver problems to [archeYR/libfprint-CS9711](https://github.com/a
 - **reburn:** the original AUR package
 - **archeYR:** the maintained libfprint fork
 - **ddlsmurf (Eric Doughty-Papassideris):** the original CS9711 driver
-- **Natasha England-Elbro and Matthieu Charette:** the SIGFM matching code
-- **The [libfprint](https://fprint.freedesktop.org/) project**
-
-The changes in this repo and this README were made with the help of an LLM (Claude).

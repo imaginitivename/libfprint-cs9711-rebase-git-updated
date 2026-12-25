@@ -1,7 +1,7 @@
-pkgbase = libfprint-cs9711-rebase-git
+pkgbase = libfprint-cs9711-rebase-git-updated
 	pkgdesc = libfprint with CS9711 fingerprint driver support (archeYR fork, cs9711-rebase branch)
 	pkgver = 1.94.10+1.r2091.20260119.3c93fc2
-	pkgrel = 2
+	pkgrel = 1
 	url = https://github.com/archeYR/libfprint-CS9711
 	arch = x86_64
 	groups = fprint
@@ -35,4 +35,4 @@ pkgbase = libfprint-cs9711-rebase-git
 	source = git+https://github.com/archeYR/libfprint-CS9711.git#branch=cs9711-rebase
 	sha256sums = SKIP
 
-pkgname = libfprint-cs9711-rebase-git
+pkgname = libfprint-cs9711-rebase-git-updated
